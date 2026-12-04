@@ -170,7 +170,7 @@ input:focus, textarea:focus, select:focus {
 
   <div class="field">
     <label for="ipn">ІПН <span class="req">*</span></label>
-    <input type="text" id="ipn" inputmode="numeric" maxlength="10" placeholder="10 цифр" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10)" required>
+    <input type="text" id="ipn" inputmode="numeric" pattern="\d{10}" minlength="10" maxlength="10" placeholder="Рівно 10 цифр" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10); this.setCustomValidity('');" required>
   </div>
 
   <div class="field">
@@ -248,10 +248,22 @@ function toggleInjuryDate() {
 
 function validateForm() {
   const form = document.getElementById("anketaForm");
+  const ipnInput = document.getElementById("ipn");
   const status = document.getElementById("status");
+  const ipnDigits = ipnInput.value.replace(/\D/g, "");
+
+  ipnInput.value = ipnDigits;
+
+  if (ipnDigits.length !== 10) {
+    ipnInput.setCustomValidity("ІПН повинен містити рівно 10 цифр.");
+  } else {
+    ipnInput.setCustomValidity("");
+  }
 
   if (!form.checkValidity()) {
-    status.textContent = "Будь ласка, заповніть усі обов'язкові поля та поставте галочку підтвердження.";
+    status.textContent = ipnDigits.length !== 10
+      ? "ІПН повинен містити рівно 10 цифр (зараз: " + ipnDigits.length + ")."
+      : "Будь ласка, заповніть усі обов'язкові поля та поставте галочку підтвердження.";
     status.classList.add("error");
     form.reportValidity();
     return false;
