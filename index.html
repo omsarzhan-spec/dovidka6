@@ -1,289 +1,357 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Інформація для отримання довідки</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: #f3f5f8;
-      color: #1f2937;
-      margin: 0;
-      padding: 20px;
-      line-height: 1.45;
-    }
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
-    }
-    h2 {
-      margin: 0 0 20px;
-      font-size: 22px;
-      color: #111827;
-    }
-    .field {
-      margin-bottom: 16px;
-    }
-    label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 6px;
-      font-size: 14px;
-    }
-    .req {
-      color: #dc2626;
-    }
-    input[type="text"],
-    input[type="date"],
-    input[type="tel"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 15px;
-      font-family: inherit;
-      background: #fff;
-      color: #111827;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-    }
-    textarea {
-      min-height: 76px;
-      resize: vertical;
-    }
-    .confirm-box {
-      background: #fff8e6;
-      border: 1px solid #f0c36d;
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-top: 18px;
-      margin-bottom: 20px;
-    }
-    .confirm-label {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      cursor: pointer;
-      font-weight: 500;
-      margin: 0;
-      font-size: 14px;
-    }
-    .confirm-label input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      margin-top: 1px;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-    .btn-submit {
-      width: 100%;
-      padding: 13px 18px;
-      font-size: 16px;
-      font-weight: 600;
-      color: #ffffff;
-      background: #16a34a;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .btn-submit:hover {
-      background: #15803d;
-    }
-    #status {
-      margin-top: 12px;
-      font-size: 14px;
-      font-weight: 500;
-      color: #dc2626;
-      min-height: 20px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Інформація для отримання довідки</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: #f2f4f7;
+  color: #1c1e21;
+  margin: 0;
+  padding: 16px;
+}
+.container {
+  max-width: 540px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+h2 {
+  margin-top: 0;
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+.field {
+  margin-bottom: 14px;
+}
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+.req {
+  color: #d93025;
+}
+.hint {
+  display: block;
+  font-size: 12px;
+  color: #606770;
+  margin-bottom: 5px;
+}
+input, textarea, select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccd0d5;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background-color: #fff;
+  color: #1c1e21;
+}
+textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #25D366;
+}
+.confirm-box {
+  background-color: #fff8e6;
+  border: 1px solid #f0c36d;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 14px;
+  margin-bottom: 6px;
+}
+.confirm-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  margin: 0;
+}
+.confirm-label input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.btn-wa {
+  background-color: #25D366;
+  color: #ffffff;
+}
+.btn-wa:active {
+  background-color: #1ebe5d;
+}
+.btn-copy {
+  background-color: #e4e6eb;
+  color: #1c1e21;
+}
+.btn-copy:active {
+  background-color: #d8dadf;
+}
+.status {
+  text-align: center;
+  font-size: 13px;
+  color: #188038;
+  margin-top: 10px;
+  min-height: 18px;
+}
+.status.error {
+  color: #d93025;
+}
+</style>
 </head>
 <body>
-  <div class="container">
-    <h2>Інформація для отримання довідки</h2>
+<div class="container">
+<h2>Інформація для отримання довідки</h2>
 
-    <form id="anketaForm" onsubmit="event.preventDefault(); sendWhatsApp();">
-      <div class="field">
-        <label for="rank">Звання <span class="req">*</span></label>
-        <input type="text" id="rank" placeholder="Наприклад: солдат, сержант" required />
-      </div>
-
-      <div class="field">
-        <label for="pib">ПІБ <span class="req">*</span></label>
-        <input type="text" id="pib" placeholder="Прізвище Ім'я По батькові" required />
-      </div>
-
-      <div class="field">
-        <label for="dob">Дата народження <span class="req">*</span></label>
-        <input type="date" id="dob" required />
-      </div>
-
-      <div class="field">
-        <label for="passport">Паспорт <span class="req">*</span></label>
-        <input type="text" id="passport" placeholder="Серія та номер або № ID-картки" required />
-      </div>
-
-      <div class="field">
-        <label for="ipn">ІПН <span class="req">*</span></label>
-        <input type="text" id="ipn" placeholder="10 цифр" required />
-      </div>
-
-      <div class="field">
-        <label for="locations">Населені пункти (БД) <span class="req">*</span></label>
-        <textarea id="locations" placeholder="Вкажіть населені пункти та періоди" required></textarea>
-      </div>
-
-      <div class="field">
-        <label for="ubd">УБД (дата, №) <span class="req">*</span></label>
-        <input type="text" id="ubd" placeholder="Дата видачі та номер посвідчення (або прочерк)" required />
-      </div>
-
-      <div class="field">
-        <label for="reason">Причина отримання <span class="req">*</span></label>
-        <select id="reason" required onchange="toggleInjuryDate()">
-          <option value="" disabled selected>Оберіть причину</option>
-          <option value="Поранення (ВЛК)">Поранення (ВЛК)</option>
-          <option value="За місцем вимоги (ЦНАП)">За місцем вимоги (ЦНАП)</option>
-          <option value="Інше">Інше</option>
-        </select>
-      </div>
-
-      <div class="field" id="injuryDateField" style="display: none;">
-        <label for="injuryDate">Дата поранення <span class="req">*</span></label>
-        <input type="date" id="injuryDate" />
-      </div>
-
-      <div class="field">
-        <label for="comment">Коментар <span class="req">*</span></label>
-        <textarea id="comment" placeholder="Додаткова інформація (якщо немає — поставте прочерк)" required></textarea>
-      </div>
-
-      <div class="field">
-        <label for="contactPhone">Контактний телефон <span class="req">*</span></label>
-        <input type="tel" id="contactPhone" placeholder="+380..." required />
-      </div>
-
-      <div class="confirm-box">
-        <label class="confirm-label">
-          <input type="checkbox" id="confirmCheck" required />
-          <span>Я перевірив(ла) всі внесені дані та підтверджую їх достовірність <span class="req">*</span></span>
-        </label>
-      </div>
-
-      <button type="submit" class="btn-submit">Відправити у WhatsApp</button>
-      <div id="status"></div>
-    </form>
+<form id="anketaForm" onsubmit="return false;">
+  <div class="field">
+    <label for="rank">Звання <span class="req">*</span></label>
+    <select id="rank" required>
+      <option value="" disabled selected>Оберіть звання</option>
+      <option value="солдат">солдат</option>
+      <option value="старший солдат">старший солдат</option>
+      <option value="молодший сержант">молодший сержант</option>
+      <option value="сержант">сержант</option>
+      <option value="старший сержант">старший сержант</option>
+      <option value="головний сержант">головний сержант</option>
+      <option value="штаб-сержант">штаб-сержант</option>
+      <option value="майстер-сержант">майстер-сержант</option>
+      <option value="старший майстер-сержант">старший майстер-сержант</option>
+      <option value="головний майстер-сержант">головний майстер-сержант</option>
+      <option value="молодший лейтенант">молодший лейтенант</option>
+      <option value="лейтенант">лейтенант</option>
+      <option value="старший лейтенант">старший лейтенант</option>
+      <option value="капітан">капітан</option>
+      <option value="майор">майор</option>
+      <option value="підполковник">підполковник</option>
+      <option value="полковник">полковник</option>
+    </select>
   </div>
 
-  <script>
-    const PHONE = "380733777398";
+  <div class="field">
+    <label for="pib">ПІБ (повністю) <span class="req">*</span></label>
+    <input type="text" id="pib" placeholder="Прізвище Ім'я По батькові" required>
+  </div>
 
-    function formatDate(dateStr) {
-      if (!dateStr) return "";
-      const parts = dateStr.split("-");
-      if (parts.length !== 3) return dateStr;
-      return `${parts[2]}.${parts[1]}.${parts[0]}`;
-    }
+  <div class="field">
+    <label for="dob">Число, місяць, рік народження <span class="req">*</span></label>
+    <input type="date" id="dob" required>
+  </div>
 
-    function toggleInjuryDate() {
-      const reason = document.getElementById("reason").value;
-      const injuryField = document.getElementById("injuryDateField");
-      const injuryInput = document.getElementById("injuryDate");
+  <div class="field">
+    <label for="passport">Паспорт <span class="req">*</span></label>
+    <span class="hint">Зразок (книжечка): МТ 123456<br>Зразок (ID-картка): 001234567</span>
+    <input type="text" id="passport" placeholder="Серія та номер паспорта" required>
+  </div>
 
-      if (reason === "Поранення (ВЛК)") {
-        injuryField.style.display = "block";
-        injuryInput.required = true;
-      } else {
-        injuryField.style.display = "none";
-        injuryInput.required = false;
-        injuryInput.value = "";
-      }
-    }
+  <div class="field">
+    <label for="ipn">ІПН <span class="req">*</span></label>
+    <input type="text" id="ipn" inputmode="numeric" maxlength="10" placeholder="10 цифр" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10)" required>
+  </div>
 
-    function validateForm() {
-      const form = document.getElementById("anketaForm");
-      const status = document.getElementById("status");
+  <div class="field">
+    <label for="locations">Орієнтовні населені пункти, де приймав участь в бойових діях <span class="req">*</span></label>
+    <textarea id="locations" placeholder="Вкажіть населені пункти та область" required></textarea>
+  </div>
 
-      if (!form.checkValidity()) {
-        status.textContent = "Будь ласка, заповніть усі обов'язкові поля та поставте галочку підтвердження.";
-        form.reportValidity();
-        return false;
-      }
+  <div class="field">
+    <label for="ubd">УБД (дата, №) <span class="req">*</span></label>
+    <input type="text" id="ubd" placeholder="Наприклад: 10.08.2023, № 123456 (або «немає»)" required>
+  </div>
 
-      status.textContent = "";
-      return true;
-    }
+  <div class="field">
+    <label for="reason">Причина отримання <span class="req">*</span></label>
+    <select id="reason" required onchange="toggleInjuryDate()">
+      <option value="" disabled selected>Оберіть причину</option>
+      <option value="Поранення (ВЛК)">Поранення (ВЛК)</option>
+      <option value="За місцем вимоги (ЦНАП)">За місцем вимоги (ЦНАП)</option>
+      <option value="Інше">Інше</option>
+    </select>
+  </div>
 
-    function buildMessage() {
-      const getVal = (id) => document.getElementById(id).value.trim();
-      const dobFormatted = formatDate(document.getElementById("dob").value);
-      const reason = getVal("reason");
+  <div class="field" id="injuryDateField" style="display: none;">
+    <label for="injuryDate">Дата поранення <span class="req">*</span></label>
+    <input type="date" id="injuryDate">
+  </div>
 
-      const lines = [
-        "Звання: " + getVal("rank"),
-        "ПІБ: " + getVal("pib"),
-        "Дата народження: " + dobFormatted,
-        "Паспорт: " + getVal("passport"),
-        "ІПН: " + getVal("ipn"),
-        "Населені пункти (БД): " + getVal("locations"),
-        "УБД (дата, №): " + getVal("ubd"),
-        "Причина отримання: " + reason
-      ];
+  <div class="field">
+    <label for="comment">Коментар <span class="req">*</span></label>
+    <textarea id="comment" placeholder="Додаткова інформація (якщо немає — поставте прочерк)" required></textarea>
+  </div>
 
-      if (reason === "Поранення (ВЛК)") {
-        lines.push("Дата поранення: " + formatDate(document.getElementById("injuryDate").value));
-      }
+  <div class="field">
+    <label for="contactPhone">Контактний телефон <span class="req">*</span></label>
+    <input type="tel" id="contactPhone" placeholder="+380..." required>
+  </div>
 
-      lines.push("Коментар: " + getVal("comment"));
-      lines.push("Контактний телефон: " + getVal("contactPhone"));
+  <div class="confirm-box">
+    <label class="confirm-label">
+      <input type="checkbox" id="confirmCheck" required>
+      <span>Я перевірив(ла) всі внесені дані та підтверджую їх достовірність <span class="req">*</span></span>
+    </label>
+  </div>
 
-      return lines.join("\n");
-    }
+  <button type="button" class="btn btn-wa" onclick="sendWhatsApp()">Відправити у WhatsApp</button>
+  <button type="button" class="btn btn-copy" onclick="copyText()">Скопіювати текст</button>
+  <div id="status" class="status"></div>
+</form>
+</div>
 
-    function sendWhatsApp() {
-      if (!validateForm()) {
-        return;
-      }
+<script>
+const PHONE = "380733777398";
 
-      const check = document.getElementById("confirmCheck");
-      if (!check.checked) {
-        alert("Будь ласка, поставте галочку, що ви перевірили дані.");
-        check.focus();
-        return;
-      }
+function formatDate(dateStr) {
+  if (!dateStr) return "";
+  const parts = dateStr.split("-");
+  if (parts.length !== 3) return dateStr;
+  return `${parts[2]}.${parts[1]}.${parts[0]}`;
+}
 
-      const messageText = buildMessage();
+function toggleInjuryDate() {
+  const reason = document.getElementById("reason").value;
+  const injuryField = document.getElementById("injuryDateField");
+  const injuryInput = document.getElementById("injuryDate");
 
-      const isSure = confirm(
-        "УВАГА! Ще раз уважно перевірте введені дані перед відправкою:\n\n" +
-        messageText +
-        "\n\nВи ТОЧНО підтверджуєте, що все вказано без помилок?"
-      );
+  if (reason === "Поранення (ВЛК)") {
+    injuryField.style.display = "block";
+    injuryInput.required = true;
+  } else {
+    injuryField.style.display = "none";
+    injuryInput.required = false;
+    injuryInput.value = "";
+  }
+}
 
-      if (!isSure) {
-        return;
-      }
+function validateForm() {
+  const form = document.getElementById("anketaForm");
+  const status = document.getElementById("status");
 
-      const url = `https://wa.me/${PHONE}?text=${encodeURIComponent(messageText)}`;
-      window.open(url, "_blank");
-    }
-  </script>
+  if (!form.checkValidity()) {
+    status.textContent = "Будь ласка, заповніть усі обов'язкові поля та поставте галочку підтвердження.";
+    status.classList.add("error");
+    form.reportValidity();
+    return false;
+  }
+
+  status.textContent = "";
+  status.classList.remove("error");
+  return true;
+}
+
+function buildMessage() {
+  const getVal = (id) => document.getElementById(id).value.trim();
+  const dobFormatted = formatDate(document.getElementById("dob").value);
+  const reason = getVal("reason");
+
+  const lines = [
+    "Звання: " + getVal("rank"),
+    "ПІБ: " + getVal("pib"),
+    "Дата народження: " + dobFormatted,
+    "Паспорт: " + getVal("passport"),
+    "ІПН: " + getVal("ipn"),
+    "Населені пункти (БД): " + getVal("locations"),
+    "УБД (дата, №): " + getVal("ubd"),
+    "Причина отримання: " + reason
+  ];
+
+  if (reason === "Поранення (ВЛК)") {
+    lines.push("Дата поранення: " + formatDate(document.getElementById("injuryDate").value));
+  }
+
+  lines.push("Коментар: " + getVal("comment"));
+  lines.push("Контактний телефон: " + getVal("contactPhone"));
+
+  return lines.join("\n");
+}
+
+function sendWhatsApp() {
+  if (!validateForm()) {
+    return;
+  }
+
+  const check = document.getElementById("confirmCheck");
+  if (!check.checked) {
+    alert("Будь ласка, поставте галочку, що ви перевірили дані.");
+    check.focus();
+    return;
+  }
+
+  const messageText = buildMessage();
+
+  const isSure = confirm(
+    "УВАГА! Ще раз уважно перевірте введені дані перед відправкою:\n\n" +
+    messageText +
+    "\n\nВи ТОЧНО підтверджуєте, що все вказано без помилок?"
+  );
+
+  if (!isSure) {
+    return;
+  }
+
+  const url = `https://wa.me/${PHONE}?text=${encodeURIComponent(messageText)}`;
+  window.open(url, "_blank");
+}
+
+function copyText() {
+  if (!validateForm()) {
+    return;
+  }
+
+  const messageText = buildMessage();
+  const status = document.getElementById("status");
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(messageText).then(() => {
+      status.textContent = "Текст анкети скопійовано в буфер обміну.";
+      status.classList.remove("error");
+    }).catch(() => {
+      fallbackCopy(messageText);
+    });
+  } else {
+    fallbackCopy(messageText);
+  }
+}
+
+function fallbackCopy(text) {
+  const status = document.getElementById("status");
+  const area = document.createElement("textarea");
+  area.value = text;
+  document.body.appendChild(area);
+  area.select();
+  try {
+    document.execCommand("copy");
+    status.textContent = "Текст анкети скопійовано в буфер обміну.";
+    status.classList.remove("error");
+  } catch (e) {
+    status.textContent = "Не вдалося скопіювати текст автоматично.";
+    status.classList.add("error");
+  }
+  document.body.removeChild(area);
+}
+</script>
 </body>
 </html>
