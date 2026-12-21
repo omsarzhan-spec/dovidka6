@@ -222,7 +222,8 @@ input:focus, textarea:focus, select:focus {
 </div>
 
 <script>
-const PHONE = "‪380954675184‬";
+const PHONE = "380954675184";
+
 function formatDate(dateStr) {
   if (!dateStr) return "";
   const parts = dateStr.split("-");
@@ -249,8 +250,13 @@ function validateForm() {
   const form = document.getElementById("anketaForm");
   const ipnInput = document.getElementById("ipn");
   const status = document.getElementById("status");
-  const ipnDigits = ipnInput.value.replace(/\D/g, "");
 
+  // Прибираємо зайві пробіли з текстових полів перед перевіркою
+  form.querySelectorAll('input[type="text"], input[type="tel"], textarea').forEach((el) => {
+    el.value = el.value.trim();
+  });
+
+  const ipnDigits = ipnInput.value.replace(/\D/g, "");
   ipnInput.value = ipnDigits;
 
   if (ipnDigits.length !== 10) {
@@ -304,13 +310,6 @@ function sendWhatsApp() {
     return;
   }
 
-  const check = document.getElementById("confirmCheck");
-  if (!check.checked) {
-    alert("Будь ласка, поставте галочку, що ви перевірили дані.");
-    check.focus();
-    return;
-  }
-
   const messageText = buildMessage();
 
   const isSure = confirm(
@@ -324,7 +323,7 @@ function sendWhatsApp() {
   }
 
   const url = `https://wa.me/${PHONE}?text=${encodeURIComponent(messageText)}`;
-  window.open(url, "_blank");
+  window.location.href = url;
 }
 
 function copyText() {
