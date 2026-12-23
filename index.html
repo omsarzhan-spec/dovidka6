@@ -30,6 +30,17 @@ h2 {
 .field {
   margin-bottom: 14px;
 }
+.row-2 {
+  display: flex;
+  gap: 10px;
+}
+.passport-series {
+  width: 115px;
+  flex-shrink: 0;
+}
+.flex-1 {
+  flex: 1;
+}
 label {
   display: block;
   font-weight: 600;
@@ -163,9 +174,30 @@ input:focus, textarea:focus, select:focus {
   </div>
 
   <div class="field">
-    <label for="passport">Паспорт <span class="req">*</span></label>
-    <span class="hint">Зразок (книжечка): МТ 123456<br>Зразок (ID-картка): 001234567</span>
-    <input type="text" id="passport" placeholder="Серія та номер паспорта" required>
+    <label for="passportType">Паспорт <span class="req">*</span></label>
+    <select id="passportType" required onchange="togglePassportFields()">
+      <option value="" disabled selected>Оберіть тип паспорта</option>
+      <option value="Книжечка">Книжечка (серія та 6 цифр)</option>
+      <option value="ID-картка">ID-картка (9 цифр)</option>
+    </select>
+  </div>
+
+  <div id="passportBookFields" style="display: none;">
+    <div class="row-2">
+      <div class="field passport-series">
+        <label for="passportSeries">Серія <span class="req">*</span></label>
+        <input type="text" id="passportSeries" minlength="2" maxlength="2" placeholder="МТ" oninput="this.value = this.value.toUpperCase().replace(/[^А-ЩЬЮЯІЇЄҐ]/g, '').slice(0, 2); this.setCustomValidity('');">
+      </div>
+      <div class="field flex-1">
+        <label for="passportBookNumber">Номер (6 цифр) <span class="req">*</span></label>
+        <input type="text" id="passportBookNumber" inputmode="numeric" pattern="\d{6}" minlength="6" maxlength="6" placeholder="123456" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6); this.setCustomValidity('');">
+      </div>
+    </div>
+  </div>
+
+  <div class="field" id="passportIdField" style="display: none;">
+    <label for="passportIdNumber">Номер ID-картки (9 цифр) <span class="req">*</span></label>
+    <input type="text" id="passportIdNumber" inputmode="numeric" pattern="\d{9}" minlength="9" maxlength="9" placeholder="001234567" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 9); this.setCustomValidity('');">
   </div>
 
   <div class="field">
@@ -179,8 +211,24 @@ input:focus, textarea:focus, select:focus {
   </div>
 
   <div class="field">
-    <label for="ubd">УБД (дата, №) <span class="req">*</span></label>
-    <input type="text" id="ubd" placeholder="Наприклад: 10.08.2023, № 123456 (або «немає»)" required>
+    <label for="ubdStatus">УБД <span class="req">*</span></label>
+    <select id="ubdStatus" required onchange="toggleUbdFields()">
+      <option value="" disabled selected>Оберіть варіант</option>
+      <option value="Є УБД">Є УБД</option>
+      <option value="Немає УБД">Немає УБД</option>
+    </select>
+  </div>
+
+  <div id="ubdDetails" style="display: none;">
+    <div class="field">
+      <label for="ubdDate">Дата отримання УБД <span class="req">*</span></label>
+      <input type="date" id="ubdDate">
+    </div>
+
+    <div class="field">
+      <label for="ubdNumber">Номер УБД <span class="req">*</span></label>
+      <input type="text" id="ubdNumber" placeholder="Наприклад: 123456">
+    </div>
   </div>
 
   <div class="field">
@@ -231,6 +279,64 @@ function formatDate(dateStr) {
   return `${parts[2]}.${parts[1]}.${parts[0]}`;
 }
 
+function togglePassportFields() {
+  const type = document.getElementById("passportType").value;
+  const bookFields = document.getElementById("passportBookFields");
+  const idField = document.getElementById("passportIdField");
+  const seriesInput = document.getElementById("passportSeries");
+  const bookNumInput = document.getElementById("passportBookNumber");
+  const idNumInput = document.getElementById("passportIdNumber");
+
+  seriesInput.setCustomValidity("");
+  bookNumInput.setCustomValidity("");
+  idNumInput.setCustomValidity("");
+
+  if (type === "Книжечка") {
+    bookFields.style.display = "block";
+    idField.style.display = "none";
+    seriesInput.required = true;
+    bookNumInput.required = true;
+    idNumInput.required = false;
+    idNumInput.value = "";
+  } else if (type === "ID-картка") {
+    bookFields.style.display = "none";
+    idField.style.display = "block";
+    seriesInput.required = false;
+    bookNumInput.required = false;
+    seriesInput.value = "";
+    bookNumInput.value = "";
+    idNumInput.required = true;
+  } else {
+    bookFields.style.display = "none";
+    idField.style.display = "none";
+    seriesInput.required = false;
+    bookNumInput.required = false;
+    idNumInput.required = false;
+    seriesInput.value = "";
+    bookNumInput.value = "";
+    idNumInput.value = "";
+  }
+}
+
+function toggleUbdFields() {
+  const status = document.getElementById("ubdStatus").value;
+  const ubdDetails = document.getElementById("ubdDetails");
+  const ubdDate = document.getElementById("ubdDate");
+  const ubdNumber = document.getElementById("ubdNumber");
+
+  if (status === "Є УБД") {
+    ubdDetails.style.display = "block";
+    ubdDate.required = true;
+    ubdNumber.required = true;
+  } else {
+    ubdDetails.style.display = "none";
+    ubdDate.required = false;
+    ubdNumber.required = false;
+    ubdDate.value = "";
+    ubdNumber.value = "";
+  }
+}
+
 function toggleInjuryDate() {
   const reason = document.getElementById("reason").value;
   const injuryField = document.getElementById("injuryDateField");
@@ -249,6 +355,10 @@ function toggleInjuryDate() {
 function validateForm() {
   const form = document.getElementById("anketaForm");
   const ipnInput = document.getElementById("ipn");
+  const passportType = document.getElementById("passportType").value;
+  const passportSeries = document.getElementById("passportSeries");
+  const passportBookNumber = document.getElementById("passportBookNumber");
+  const passportIdNumber = document.getElementById("passportIdNumber");
   const status = document.getElementById("status");
 
   // Прибираємо зайві пробіли з текстових полів перед перевіркою
@@ -256,19 +366,50 @@ function validateForm() {
     el.value = el.value.trim();
   });
 
+  passportSeries.setCustomValidity("");
+  passportBookNumber.setCustomValidity("");
+  passportIdNumber.setCustomValidity("");
+  ipnInput.setCustomValidity("");
+
+  let customError = "";
+
+  if (passportType === "Книжечка") {
+    const seriesVal = passportSeries.value.toUpperCase().replace(/[^А-ЩЬЮЯІЇЄҐ]/g, "");
+    passportSeries.value = seriesVal;
+    if (seriesVal.length !== 2) {
+      const msg = "Серія паспорта повинна містити рівно 2 українські літери (зараз: " + seriesVal.length + ").";
+      passportSeries.setCustomValidity(msg);
+      if (!customError) customError = msg;
+    }
+
+    const bookNumVal = passportBookNumber.value.replace(/\D/g, "");
+    passportBookNumber.value = bookNumVal;
+    if (bookNumVal.length !== 6) {
+      const msg = "Номер паспорта-книжечки повинен містити рівно 6 цифр (зараз: " + bookNumVal.length + ").";
+      passportBookNumber.setCustomValidity(msg);
+      if (!customError) customError = msg;
+    }
+  } else if (passportType === "ID-картка") {
+    const idNumVal = passportIdNumber.value.replace(/\D/g, "");
+    passportIdNumber.value = idNumVal;
+    if (idNumVal.length !== 9) {
+      const msg = "Номер ID-картки повинен містити рівно 9 цифр (зараз: " + idNumVal.length + ").";
+      passportIdNumber.setCustomValidity(msg);
+      if (!customError) customError = msg;
+    }
+  }
+
   const ipnDigits = ipnInput.value.replace(/\D/g, "");
   ipnInput.value = ipnDigits;
 
   if (ipnDigits.length !== 10) {
-    ipnInput.setCustomValidity("ІПН повинен містити рівно 10 цифр.");
-  } else {
-    ipnInput.setCustomValidity("");
+    const msg = "ІПН повинен містити рівно 10 цифр (зараз: " + ipnDigits.length + ").";
+    ipnInput.setCustomValidity(msg);
+    if (!customError) customError = msg;
   }
 
   if (!form.checkValidity()) {
-    status.textContent = ipnDigits.length !== 10
-      ? "ІПН повинен містити рівно 10 цифр (зараз: " + ipnDigits.length + ")."
-      : "Будь ласка, заповніть усі обов'язкові поля та поставте галочку підтвердження.";
+    status.textContent = customError || "Будь ласка, заповніть усі обов'язкові поля та поставте галочку підтвердження.";
     status.classList.add("error");
     form.reportValidity();
     return false;
@@ -283,15 +424,31 @@ function buildMessage() {
   const getVal = (id) => document.getElementById(id).value.trim();
   const dobFormatted = formatDate(document.getElementById("dob").value);
   const reason = getVal("reason");
+  const ubdStatus = getVal("ubdStatus");
+  const passportType = getVal("passportType");
+
+  let passportText = "";
+  if (passportType === "Книжечка") {
+    passportText = `${getVal("passportSeries")} ${getVal("passportBookNumber")}`;
+  } else if (passportType === "ID-картка") {
+    passportText = getVal("passportIdNumber");
+  }
+
+  let ubdText = "немає";
+  if (ubdStatus === "Є УБД") {
+    const ubdDateFormatted = formatDate(document.getElementById("ubdDate").value);
+    const ubdNumber = getVal("ubdNumber").replace(/^№\s*/, "");
+    ubdText = `${ubdDateFormatted}, № ${ubdNumber}`;
+  }
 
   const lines = [
     "Звання: " + getVal("rank"),
     "ПІБ: " + getVal("pib"),
     "Дата народження: " + dobFormatted,
-    "Паспорт: " + getVal("passport"),
+    "Паспорт: " + passportText,
     "ІПН: " + getVal("ipn"),
     "Населені пункти (БД): " + getVal("locations"),
-    "УБД (дата, №): " + getVal("ubd"),
+    "УБД (дата, №): " + ubdText,
     "Причина отримання: " + reason
   ];
 
